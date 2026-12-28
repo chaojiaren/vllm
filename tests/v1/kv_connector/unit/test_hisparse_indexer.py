@@ -124,6 +124,7 @@ def test_hisparse_indexer_offload_rejects_missing_group(model_path):
         **connector("MultiConnector", connectors=children()),
     )
     config.model_config.enforce_eager = True
+    config.cache_config.enable_prefix_caching = True
     caches = make_hisparse_kv_cache_config(32, 16)
     caches.kv_cache_groups[1].role = KVCacheGroupRole.DEFAULT
     with pytest.raises(ValueError, match="indexer group"):

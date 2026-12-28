@@ -174,6 +174,7 @@ def test_scheduler_resolves_pages_without_loading_worker_rh2d_provider(
         kv_connector_extra_config={"host_pool_gib": 1, "hisparse_source_store": source},
     )
     config.model_config.enforce_eager = True
+    config.cache_config.enable_prefix_caching = True
     connector = HiSparseConnector(
         config, KVConnectorRole.SCHEDULER, make_hisparse_kv_cache_config(4, 8)
     )
